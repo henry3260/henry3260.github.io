@@ -15,8 +15,7 @@ hugo server          # http://localhost:1313
 | 想改的東西 | 檔案 |
 |---|---|
 | 首頁大標、自我介紹 | `layouts/home.html` |
-| 首頁右側 Open Source 卡片 | `data/upstreams.yaml` |
-| 專案 | `content/projects/*.md`（`featured: N` 決定首頁順序） |
+| 首頁 Open Source 列表 | `data/upstreams.yaml` |
 | 筆記 | `content/notes/*.md`（`hugo new content notes/xxx.md`） |
 | About | `content/about.md` |
 | 配色、版面 | `assets/css/extended/custom.css` |

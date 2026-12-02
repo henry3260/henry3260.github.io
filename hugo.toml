@@ -52,11 +52,6 @@ enableGitInfo = true
 
 [menus]
   [[menus.main]]
-    identifier = 'projects'
-    name = 'Projects'
-    url = '/projects/'
-    weight = 1
-  [[menus.main]]
     identifier = 'notes'
     name = 'Notes'
     url = '/notes/'
