@@ -1,8 +1,8 @@
 ---
 title: "OpenTelemetry Python"
 date: 2026-09-01
-weight: 30
-featured: 3
+weight: 40
+featured: 4
 description: "修正 SimpleFixedSizeExemplarReservoir 的 off-by-one（Algorithm R 蓄水池抽樣），並研究 contrib 套件的形式化驗證切入點。"
 tech: ["Python", "OpenTelemetry", "Metrics", "TLA+"]
 status: "Contributor"
