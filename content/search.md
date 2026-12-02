@@ -1,5 +1,5 @@
 ---
-title: "Search"
+title: "搜尋"
 layout: "search"
-placeholder: "搜尋專案與筆記…"
+placeholder: "搜尋筆記…"
 ---

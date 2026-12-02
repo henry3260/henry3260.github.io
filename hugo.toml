@@ -30,10 +30,11 @@ enableGitInfo = true
 [params]
   env = 'production'
   title = 'Henry Chen'
-  description = 'Henry Chen（Hung-Yi Chen）：Apache Airflow Committer，關注資料編排、Kubernetes 批次排程與可觀測性'
   author = 'Henry Chen'
   defaultTheme = 'dark'
   disableThemeToggle = true
+  # 用自訂的中英切換（layouts/_partials/header.html），關掉主題內建的
+  disableLangToggle = true
   ShowReadingTime = true
   ShowWordCount = true
   ShowPostNavLinks = true
@@ -50,19 +51,48 @@ enableGitInfo = true
     name = 'linkedin'
     url = 'https://www.linkedin.com/in/chen-hung-yi'
 
-[menus]
-  [[menus.main]]
-    identifier = 'notes'
-    name = 'Notes'
-    url = '/notes/'
+# ---------- 語言：中文在 /，英文在 /en/ ----------
+[languages]
+  [languages.zh-tw]
+    locale = 'zh-tw'
+    label = '中文'
+    weight = 1
+    [languages.zh-tw.params]
+      description = 'Henry Chen（Hung-Yi Chen）：Apache Airflow Committer，關注資料編排、Kubernetes 批次排程與可觀測性'
+    [[languages.zh-tw.menus.main]]
+      identifier = 'notes'
+      name = '筆記'
+      url = '/notes/'
+      weight = 1
+    [[languages.zh-tw.menus.main]]
+      identifier = 'about'
+      name = '關於'
+      url = '/about/'
+      weight = 2
+    [[languages.zh-tw.menus.main]]
+      identifier = 'search'
+      name = '搜尋'
+      url = '/search/'
+      weight = 3
+
+  [languages.en]
+    locale = 'en'
+    label = 'EN'
     weight = 2
-  [[menus.main]]
-    identifier = 'about'
-    name = 'About'
-    url = '/about/'
-    weight = 3
-  [[menus.main]]
-    identifier = 'search'
-    name = 'Search'
-    url = '/search/'
-    weight = 4
+    [languages.en.params]
+      description = 'Henry Chen (Hung-Yi Chen): Apache Airflow Committer working on data orchestration, Kubernetes batch scheduling and observability'
+    [[languages.en.menus.main]]
+      identifier = 'notes'
+      name = 'Notes'
+      url = '/notes/'
+      weight = 1
+    [[languages.en.menus.main]]
+      identifier = 'about'
+      name = 'About'
+      url = '/about/'
+      weight = 2
+    [[languages.en.menus.main]]
+      identifier = 'search'
+      name = 'Search'
+      url = '/search/'
+      weight = 3

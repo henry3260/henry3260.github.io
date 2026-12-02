@@ -7,24 +7,24 @@
 
   {{- /* ---------- Hero ---------- */ -}}
   <section class="hero" aria-label="自我介紹">
-    <p class="hero__eyebrow">Hi, I'm</p>
+    <p class="hero__eyebrow">{{ T "hiIm" }}</p>
     <h1 class="hero__name">Henry Chen</h1>
     <p class="hero__role"><span>Apache Airflow Committer</span> <span class="hero__dot">·</span> <span>Kueue Scoped Reviewer</span></p>
-    <p class="hero__focus">Data orchestration, Kubernetes batch scheduling, and observability.</p>
+    <p class="hero__focus">{{ T "heroFocus" }}</p>
     <div class="hero__links">
       <a href="https://github.com/{{ site.Params.githubUser }}" target="_blank" rel="noopener">GitHub ↗</a>
       {{- with site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener">LinkedIn ↗</a>{{ end }}
-      <a href="/about/">About →</a>
+      <a href="{{ "about/" | relLangURL }}">{{ T "aboutLink" }}</a>
     </div>
   </section>
 
   {{- /* ---------- Open Source：資料在 data/upstreams.yaml，整列連到 repo ---------- */ -}}
-  <section class="sec" aria-label="Open Source">
-    <h2 class="sec__head"><span>Open Source</span><i aria-hidden="true"></i><b>01</b></h2>
+  <section class="sec" aria-label="{{ T "openSource" }}">
+    <h2 class="sec__head"><span>{{ T "openSource" }}</span><i aria-hidden="true"></i><b>01</b></h2>
     <ul class="oss">
       {{- range hugo.Data.upstreams }}
       <li>
-        <a class="oss__row" href="https://github.com/{{ .repo }}" target="_blank" rel="noopener" aria-label="{{ .name }} on GitHub">
+        <a class="oss__row" href="https://github.com/{{ .repo }}" target="_blank" rel="noopener" aria-label="{{ .name }} (GitHub)">
           <img class="oss__icon" src="/icons/{{ .icon }}" alt="" width="40" height="40" loading="lazy">
           <span class="oss__text">
             <span class="oss__name">{{ .name }}
@@ -40,8 +40,8 @@
   </section>
 
   {{- /* ---------- Notes ---------- */ -}}
-  <section class="sec" aria-label="Notes">
-    <h2 class="sec__head"><span>Notes</span><i aria-hidden="true"></i><b>02</b></h2>
+  <section class="sec" aria-label="{{ T "notesHead" }}">
+    <h2 class="sec__head"><span>{{ T "notesHead" }}</span><i aria-hidden="true"></i><b>02</b></h2>
     <ul class="notes">
       {{- range $recentNotes }}
       {{- $link := .RelPermalink }}{{ $ext := false }}
@@ -49,12 +49,12 @@
       <li>
         <a class="notes__row" href="{{ $link }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>
           <span class="notes__title">{{ .Title }}</span>
-          <time class="notes__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          <time class="notes__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (T "noteDate") }}</time>
         </a>
       </li>
       {{- end }}
     </ul>
-    <a class="more" href="/notes/">All notes →</a>
+    <a class="more" href="{{ "notes/" | relLangURL }}">{{ T "allNotes" }}</a>
   </section>
 
 </div>
