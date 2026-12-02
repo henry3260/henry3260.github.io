@@ -1,0 +1,19 @@
+# 首頁右側「Open Source」卡片的內容；改這裡就好，不用動模板
+# icon: static/icons/ 底下的檔名
+# tone: accent（主色）/ ok（綠）/ default（灰）
+- name: Apache Airflow
+  repo: apache/airflow
+  icon: airflow.png
+  role: Committer
+  tone: accent
+- name: Kueue
+  repo: kubernetes-sigs/kueue
+  icon: kueue.svg
+  role: Scoped Reviewer
+  scope: kueuectl · testing
+  tone: accent
+- name: vLLM Semantic Router
+  repo: vllm-project/semantic-router
+  icon: vllm-sr.svg
+  role: Contributor
+  tone: ok

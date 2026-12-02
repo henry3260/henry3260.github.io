@@ -1,0 +1,105 @@
+{{- define "main" }}
+{{- $pages := where site.RegularPages "Params.draft" "!=" true -}}
+{{- $projects := where $pages "Section" "eq" "projects" -}}
+{{- $featured := sort (where $projects "Params.featured" "ne" nil) "Params.featured" "asc" -}}
+{{- $notes := where $pages "Section" "eq" "notes" -}}
+{{- $recentNotes := first 5 (sort $notes "Date" "desc") -}}
+{{- $noteStart := add (len $featured) 1 -}}
+
+<div class="home">
+
+  {{- /* ---------- Hero ---------- */ -}}
+  <section class="hero" aria-label="自我介紹">
+    <div class="hero__main">
+      <p class="hero__eyebrow">Hi, I'm</p>
+      <h1 class="hero__name">Henry Chen</h1>
+      <p class="hero__role"><span>Apache Airflow Committer</span> <span class="hero__dot">·</span> <span>Kueue Scoped Reviewer</span></p>
+      <p class="hero__focus">Data orchestration, Kubernetes batch scheduling, and observability.</p>
+      <div class="hero__links">
+        <a href="https://github.com/{{ site.Params.githubUser }}" target="_blank" rel="noopener">GitHub ↗</a>
+        {{- with site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener">LinkedIn ↗</a>{{ end }}
+        <a href="/about/">About →</a>
+      </div>
+    </div>
+
+    {{- /* 右側：開源專案卡片，資料在 data/upstreams.yaml */ -}}
+    <aside class="card" aria-label="主要參與的開源專案">
+      <p class="card__label">Open Source</p>
+      <ul class="card__list">
+        {{- range hugo.Data.upstreams }}
+        <li class="card__row">
+          <a class="card__proj" href="https://github.com/{{ .repo }}" target="_blank" rel="noopener">
+            <img class="card__icon" src="/icons/{{ .icon }}" alt="" width="36" height="36" loading="lazy">
+            <span class="card__text">
+              <span class="card__name">{{ .name }}</span>
+              <span class="card__repo">{{ .repo }}</span>
+            </span>
+          </a>
+          <span class="card__role card__role--{{ .tone | default "default" }}">{{ .role }}{{ with .scope }}<small>{{ . }}</small>{{ end }}</span>
+        </li>
+        {{- end }}
+      </ul>
+    </aside>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  {{- /* ---------- 索引 ---------- */ -}}
+  <section class="index" aria-label="作品與筆記索引">
+    <header class="index__head">
+      <h2 class="index__title">Work &amp; Writing</h2>
+      <span class="index__count">{{ len $projects }} projects · {{ len $notes }} {{ cond (eq (len $notes) 1) "note" "notes" }}</span>
+    </header>
+
+    <div class="index__grid">
+      <div class="index__col">
+        <h3 class="index__label">Selected Projects</h3>
+        <ol class="entries">
+          {{- range $i, $p := $featured }}
+          {{- $link := $p.RelPermalink }}
+          <li class="entry">
+            <span class="entry__no">{{ printf "%02d" (add $i 1) }}</span>
+            <div class="entry__body">
+              <a class="entry__title" href="{{ $link }}">{{ $p.Title }}</a>
+              <p class="entry__desc">{{ $p.Description }}</p>
+              {{- with $p.Params.tech }}<p class="entry__tech">{{ delimit . " · " }}</p>{{ end }}
+            </div>
+            <span class="entry__date">{{ with $p.Params.status }}{{ . }}{{ else }}{{ $p.Date.Format "2006" }}{{ end }}</span>
+          </li>
+          {{- end }}
+        </ol>
+        <a class="more" href="/projects/">All projects →</a>
+      </div>
+
+      <div class="index__col">
+        <h3 class="index__label">Recent Notes</h3>
+        <ol class="entries">
+          {{- range $i, $n := $recentNotes }}
+          {{- $link := $n.RelPermalink }}{{ $ext := false }}
+          {{- with $n.Params.externalUrl }}{{ $link = . }}{{ $ext = true }}{{ end }}
+          <li class="entry">
+            <span class="entry__no">{{ printf "%02d" (add $noteStart $i) }}</span>
+            <div class="entry__body">
+              <a class="entry__title" href="{{ $link }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ $n.Title }}</a>
+              <p class="entry__desc">{{ $n.Description | default ($n.Summary | plainify | truncate 80) }}</p>
+            </div>
+            <time class="entry__date" datetime="{{ $n.Date.Format "2006-01-02" }}">{{ $n.Date.Format "01.02" }}</time>
+          </li>
+          {{- end }}
+        </ol>
+        <a class="more" href="/notes/">All notes →</a>
+      </div>
+    </div>
+  </section>
+
+  {{- /* ---------- About ---------- */ -}}
+  <section class="strip" aria-label="關於">
+    <h3 class="strip__label">About</h3>
+    <div class="strip__body">
+      <p class="strip__text">Apache Airflow Committer · Kueue Scoped Reviewer</p>
+    </div>
+    <a class="more" href="/about/">More about me →</a>
+  </section>
+
+</div>
+{{- end }}

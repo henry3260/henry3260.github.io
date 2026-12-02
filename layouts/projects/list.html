@@ -1,0 +1,23 @@
+{{- define "main" }}
+{{- $items := sort (where .RegularPages "Params.draft" "!=" true) "Weight" "asc" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+{{- with .Content }}<div class="post-content section-intro">{{ . }}</div>{{ end }}
+
+<ol class="entries entries--page">
+  {{- range $i, $p := $items }}
+  <li class="entry">
+    <span class="entry__no">{{ printf "%02d" (add $i 1) }}</span>
+    <div class="entry__body">
+      <a class="entry__title" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+      <p class="entry__desc">{{ $p.Description }}</p>
+      {{- with $p.Params.tech }}<p class="entry__tech">{{ delimit . " · " }}</p>{{ end }}
+      {{- with $p.Params.github }}<p class="entry__links"><a href="{{ . }}" target="_blank" rel="noopener">source ↗</a></p>{{ end }}
+    </div>
+    <span class="entry__date">{{ with $p.Params.status }}{{ . }}{{ else }}{{ $p.Date.Format "2006" }}{{ end }}</span>
+  </li>
+  {{- end }}
+</ol>
+{{- end }}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="dark">
+
+<head>
+    {{- partial "head.html" . }}
+</head>
+
+{{- $cls := "" }}
+{{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}{{ $cls = "list" }}{{ end }}
+{{- if .IsHome }}{{ $cls = printf "%s is-home" $cls }}{{ end }}
+<body class="{{ $cls }}" id="top">
+    {{- /* 背景：兩道柔和光暈，純 CSS */ -}}
+    <div class="site-bg" aria-hidden="true"><div class="site-bg__glow"></div><div class="site-bg__glow site-bg__glow--2"></div></div>
+    {{ partialCached "header.html" . .Page -}}
+    <main class="main">
+        {{- block "main" . }}{{ end }}
+    </main>
+    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+</body>
+
+</html>
