@@ -17,4 +17,4 @@
 - name: OpenTelemetry Python
   repo: open-telemetry/opentelemetry-python
   icon: opentelemetry.svg
-  role: Contributor
+  role: Member
