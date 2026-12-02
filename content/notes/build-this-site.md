@@ -11,7 +11,8 @@ description: "站點結構、版面覆寫方式，以及推上 main 就自動部
 
 - `content/notes/`：筆記；若全文放在別的平台，用 `externalUrl` 指過去
 - `data/upstreams.yaml`：首頁的 Open Source 列表（整列連到 repo）
-- `layouts/`：首頁（`home.html`）、`baseof.html`
+- `layouts/`：首頁（`home.html`）、`baseof.html`、header 的中英切換
+- `i18n/`：首頁上的中英文字；英文頁面用 `xxx.en.md`
 - `assets/css/extended/custom.css`：整套配色與版面
 
 ## 部署
@@ -21,6 +22,7 @@ description: "站點結構、版面覆寫方式，以及推上 main 就自動部
 ## 新增一篇筆記
 
 ```bash
-hugo new content notes/my-note.md
+hugo new content notes/my-note.md      # 中文
+hugo new content notes/my-note.en.md   # 英文版（選用）
 hugo server   # http://localhost:1313
 ```

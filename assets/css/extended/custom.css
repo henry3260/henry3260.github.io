@@ -162,3 +162,16 @@ body.is-home .main { max-width: 860px; margin: 0 auto; padding: 0 var(--pad-x); 
   .stats, .stats--2 { grid-template-columns: 1fr; }
   .oss__since { display: none; }
 }
+
+/* ---------- 中英切換 ---------- */
+.lang-toggle-item { display: flex; align-items: center; }
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border: 1px solid var(--line); border-radius: 999px; line-height: 1;
+}
+#menu .lang-toggle__opt, .lang-toggle__opt {
+  display: inline-block; min-width: 30px; padding: 5px 8px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; text-align: center; color: var(--ink-2); border: 0; box-shadow: none;
+}
+#menu a.lang-toggle__opt:hover { color: var(--ink); background: var(--bg2); border: 0; }
+#menu .lang-toggle__opt.is-active, .lang-toggle__opt.is-active { color: #1a1206; background: var(--accent); border: 0; }

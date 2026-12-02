@@ -1,0 +1,18 @@
+- id: hiIm
+  translation: "嗨，我是"
+- id: heroFocus
+  translation: "專注於資料編排、Kubernetes 批次排程與可觀測性。"
+- id: aboutLink
+  translation: "關於我 →"
+- id: openSource
+  translation: "開源專案"
+- id: notesHead
+  translation: "筆記"
+- id: allNotes
+  translation: "所有筆記 →"
+- id: onGitHub
+  translation: "GitHub 上的"
+- id: noteDate
+  translation: "2006.01.02"
+- id: switchLang
+  translation: "切換語言"

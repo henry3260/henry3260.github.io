@@ -1,0 +1,18 @@
+- id: hiIm
+  translation: "Hi, I'm"
+- id: heroFocus
+  translation: "Data orchestration, Kubernetes batch scheduling, and observability."
+- id: aboutLink
+  translation: "About →"
+- id: openSource
+  translation: "Open Source"
+- id: notesHead
+  translation: "Notes"
+- id: allNotes
+  translation: "All notes →"
+- id: onGitHub
+  translation: "on GitHub:"
+- id: noteDate
+  translation: "Jan 2, 2006"
+- id: switchLang
+  translation: "Switch language"

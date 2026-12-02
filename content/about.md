@@ -1,5 +1,5 @@
 ---
-title: "About"
+title: "關於"
 description: "Henry Chen（Hung-Yi Chen）"
 ShowToc: false
 ShowReadingTime: false
